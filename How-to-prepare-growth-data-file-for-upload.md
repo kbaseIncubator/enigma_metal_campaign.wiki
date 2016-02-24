@@ -56,26 +56,40 @@ Type values of time in the Value column. If your original file contains values o
 
 **12.** Add samples metadata.
 
+[[https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/img/img09.png]]
 
 Each column should have at least one metadata entry about its properties. To make such entry for a sample, type its column identifier in the first cell (for example, "C1"), "Condition" in the Category column, and name of the property in the Property column (for example, name of chemical substance). For chemical substances, you can type unit of its quantity in the Unit column, and numerical value of its quantity in the Value column. Acceptable units are "pM", "nM", "uM", "mM", "M", "pg", "ng", "ug", "mg", "g". 
 You can add several condition entries for each column, but they should have different names in the "Property" column. If you grew different strains, make condition entry with "Strain" in the Property column and strain name in the Value column (Unit column should be empty in such entries". 
 
-13. Designate data series (optional).
+**13.** Designate data series (optional).
+
+[[https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/img/img10.png]]
+
 If your growth data set contains replicated samples that will be grouped and averaged, you should designate them as data series. In this case, every sample (data column) in the file must have an additional metadata entry. Type a column identifier (for example, "C1") in the first column, "DataSeries" in the Category column, "SeriesID" in the Property column and a textual identifier of data series in the Value column (for example, "Series1"). Each sample may belong to one data series only.
 
-14. Add additional metadata entries (optional).
+**14.** Add additional metadata entries (optional).
+
 You can add more entries in the metadata section to describe your data set in full details. Metadata entries describing the entire table should have "T" in the first column. Metadata entries describing a single row of data (i.e. time point) should have identifier of the row in the first column. Metadata entries describing a single column of data (i.e. sample) should have identifier of the column in the first column. Use of categories "DataSeries" and "Condition" in such entries for columns is not recommended.
 
-15. Save file.
+**15.** Save file.
+
+[[https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/img/img11.png]]
+
 Save your file as Tab-separated text. Please ensure that your file has ".txt" or ".tsv" extension .
 
-16. Open narrative (https://narrative-ci.kbase.us/) in your browser.
+**16.** Open narrative (https://narrative-ci.kbase.us/) in your browser.
 Login with your KBase user credentials, if needed. Create new narrative or open an existing one.
 
-17. Find the Data Panel along the left side of the screen and click the Add Data (or red “+”) button. 
+**17.** Open the Data Panel.
+
+[[https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/img/img12a.png]]
+
+Find the Data Panel along the left side of the screen and click the Add Data (or red “+”) button. 
 This will open the Data Browser slideout. Click the Import tab (far right). 
 
-18. Select the Growth data in the Data Type dropdown list, and click Next.
+**18.** Select the Growth data in the Data Type dropdown list, and click Next.
+
+[[https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/img/img13a.png]]
 
 19. Select the Growth Data TSV file from a directory on your computer.
 
@@ -85,6 +99,11 @@ If you added DataSeries entries in the input file, do not change this option.
 21. Enter name of the GrowthMatrix object.
 
 22. Click the Import button. 
+
+[[https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/img/img14a.png]]
+
 Upload may take several minutes. 
 
 23. After the import process has completed, the GrowthMatrix data object will appear in your Data Panel.
+
+[[https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/img/img15a.png]]
