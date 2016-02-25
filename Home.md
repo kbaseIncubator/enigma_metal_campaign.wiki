@@ -6,7 +6,10 @@ Our data types:
 * [[SamplePropertyMatrix|SamplePropertyMatrix-data-type]] stores geochemical data
 
 Example files:
+
 [Growth TSV](https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/test/growth-raw-series-data/growth-data8-raw-series.txt)
+
 [Chromatography TSV](https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/test/samples-data/samples-data3.txt)
+
 [SampleProperty TSV](https://github.com/kbaseIncubator/enigma_metal_campaign/tree/master/test/absorbance-data)
 
