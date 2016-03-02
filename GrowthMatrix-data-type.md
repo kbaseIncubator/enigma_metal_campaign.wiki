@@ -64,10 +64,21 @@ You can put lines in the Metadata section in any order. Below is an example of a
 |C2 |DataSeries |SeriesID | |S2 |
 |C2 |Condition |Lactose |mM |10 |
 
-### Example of a complete Growth data file:
+### Examples of complete Growth data files:
 
 [[https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/img/growth-data-file.png]]
 
+* Growth data example with five samples and one varying condition between samples:
+
+<https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/example-data/growth-data-example.txt>
+
+* Growth data example with ten samples in five data series and one varying condition between samples:
+
+<https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/example-data/growth-data8-series-example.txt>
+
+* Growth data example with ten samples in five data series and two varying conditions between samples:
+
+<https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/example-data/growth-data8-strains-series-example.txt>
 
 ## Upload a Growth Matrix from a tab-separated values (TSV) formatted file
 
