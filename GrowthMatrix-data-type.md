@@ -1,12 +1,15 @@
-The Growth Matrix data type contains measurements of population density (typically, absorbance of microbial culture) taken at subsequent time points. A Growth Matrix can be used as input for several KBase analyses including the Fit Growth Curve,  View Growth Curves, View Growth Matrix methods.
+The Growth Matrix data type contains measurements of population density (typically, absorbance of microbial culture) taken at subsequent time points. A Growth Matrix can be used as input for several KBase analyses including the Fit Growth Curve, View Growth Curves, and View Growth Matrix methods.
 
-## Formatting Growth TSV files
+## Formatting Growth data file
 
-Growth datasets can be uploaded into KBase as a tab-separated values (TSV) file using the .tsv or .txt file extension. If you are importing growth data from an external source or choose to populate a file with your own data, please ensure that it is formatted properly for use with KBase. For formatting of the input file, spreadsheet programs are highly recommended, but experienced users may use text editor as well. If you work in a program like MS Excel of OpenOffice Calc, save your file in Tab-delimited text format, because .xls or .ods formats are not recognized by the uploader.
- 
-Growth data file must contain two sections, one for absorbance or other population density values (Data section), and other for description of experimental conditions and time points (Metadata section). The Data section contains time points across the rows and sample observations across the columns. Please make sure the first label in the first column of Data section is “DATA” followed by tab-delimited identifiers for samples. All identifiers in the Growth TSV file are case sensitive. Sample identifiers consist of “C” with a number (C1, C2, C3 and so on) and must be unique within a file. 
+Growth datasets can be uploaded into KBase from a tab-separated values (TSV) file with the .tsv or .txt file extension. If you are importing growth data from an external source or choose to populate a file with your own data, please ensure that it confirms to the KBase format described below. We recommend spreadsheet programs for formatting the input file, but text editors can be used as well.  In the MS Excel or OpenOffice Calc save your file in the Tab-delimited text format, .since xls or .ods formats are not recognized by the uploader.
+Growth data file always contains two sections, one for the absorbance or other population density values (Data section), and the other for a description of experimental conditions and time points (Metadata section).  
 
-Each time point measured in the growth dataset should have an identifier listed in the first column of the Data section. Identifiers of time points consist of “R” with a number (R1, R2, R3 and so on) and must be unique within a file. Below is an example of a properly formatted Data section of growth file in TSV format:
+### Formatting the Data section
+
+In the Data section, each row represents one time point, and each column depicts a sample.  First label in the first column of the Data section is "DATA". Each row has an identifier in the first column, and each column has an identifier in the first row. Other cells in the Data section contain population density values for the appropriate time point and sample. 
+
+All identifiers in the Data section are case sensitive. Sample identifiers consist of “C” with a number (C1, C2, C3 and so on) and must be unique within a file.  Identifiers of time points consist of “R” with a number (R1, R2, R3 and so on) and must be unique within a file. Below is an example of a properly formatted Data section of growth file in TSV format:
 
 |DATA |C1 |C2 |
 |---|---|---|
@@ -14,26 +17,40 @@ Each time point measured in the growth dataset should have an identifier listed 
 |R2  |0.18  |0.17 |
 |R3  |0.46  |0.40 |
 
-## Formatting the Metadata section of Growth TSV file
+### Formatting the Metadata section
 
-In order to successfully upload your Growth data into KBase, you need to describe your data as fully as possible in the Metadata section of the TSV file. The Metadata section should immediately follow the Data section. Metadata section starts with a header line containing five labels:
+The Metadata section immediately follows the Data section and needs to be complete.  If some required data (see below) are missing, upload will fail.   The Metadata section starts with a header line that contains the following column labels:  “METADATA”, “Category”, “Property”, “Unit” and “Value”. 
+
+These five columns will be referred as the first column, the Category column, the Property column, the Unit column and the Value column. Rows of the Metadata section can be related to the entire dataset, or a single sample, or a single time point.  Each row has a label in the first field indicating different types of metadata.
+
+All metadata rows with a label “T” in the first field contain properties of the whole dataset. There could be many lines describing the whole dataset, but two of them are mandatory. The first of them is a description line that has “T” in the first column, the word “Description” in the Category column and a textual description in the Value column.  The second required row contains “T” in the first column, the word “Measurement” in the Category column,  the word “Values” in the Property column and the word “RawValues” in the Value column. One can add more lines in this section of Metadata to describe additional properties of the entire dataset. All additional rows should contain “T” in the first column. For example, rows describing experiment details should have a word “Experiment” in the Category column, and may have any text in the Property, Unit and Value columns.
 
 |METADATA |Category |Property |Unit |Value |
 |---|---|---|---|---|
+|T	|Description	|	|	|Put description here|
+|T	|Measurement	|Values	|	|RawValues|
+|T	|Experiment	|Optional category for experiment details |
 
-These labels designate five columns of the Metadata section (these columns will be referred as the first column, the Category column, the Property column, the Unit column and the Value column). Each line of the Metadata section describe either the entire dataset, or a single sample (Data column), or a single time point (Data row). The leftmost column should contain either “T” or valid identifiers of columns and rows from the Data section. 
+Metadata lines with a data row identifier from the Data section in the first field contain properties of individual time points. Each data row must have a metadata entry with a word “TimeSeries” in the Category column, “Time” in the Property column, a proper time unit (hours,minutes,seconds,Hours,Minutes,Seconds) in the Unit column and the time value (in decimal format) in the Value column. Any other Metadata entries for data rows are optional.
 
-Metadata lines with “T” in the first field report properties of the whole dataset. Two required lines should be in this part of Metadata section. The first of them is a description line that should have “T” in the first field, “Description” in the second field (Category column of the metadata) and a textual description in the fifth field (Value column). The second required line contains “T” in the first column, “Measurement” in the Category column, “Values” in the Property column and “RawValues” in the Value column. You can add more lines in this section of Metadata to describe additional properties of your data table. 
+|METADATA |Category |Property |Unit |Value |
+|---|---|---|---|---|
+|R1	|TimeSeries	|Time	|(h/m/s)	|Numerical value here|
+|R1	|Experiment	|Optional category for experiment details (temperature, etc.)|
 
-Metadata lines with a data row identifier in the first field report properties of individual time points. Each data row must have at least one Metadata entry in the “TimeSeries” category, with “Time” property, proper time unit and time value. The uploader recognizes the following units of time: hours,minutes,seconds,Hours,Minutes,Seconds (case-sensitive). Any other Metadata entries for data rows are optional.
+Metadata lines of an individual sample contain the identifier of the respective column from the Data section in the first Metadata column. Each data column must have at least one Metadata entry with a word “Condition” in the Category column, name of condition in the Property column (for example, name of chemical substance), name of a concentration/weight unit in the Unit column (pM,nM,uM,mM,M,pg,ng,ug,mg,g or nothing), and numerical value of weght/concentration in the Value column. 
 
-Metadata lines with a data column identifier in the first field report properties of individual growth samples. Each data column must have at least one Metadata entry in the “Condition” category. Such entries should have a name of condition in the property column, unit name in the Unit column, and numerical value in the Value column. The uploader recognizes the following units for conditions: pM,nM,uM,mM,M,pg,ng,ug,mg,g (case-sensitive). 
+|METADATA |Category |Property |Unit |Value |
+|---|---|---|---|---|
+|C1	|Condition	|Put name here	|(M/mM/uM...)	|Numerical value here|
+|C1	|DataSeries	|SeriesID	|	|Put name here|
+|C1	|Experiment	|Optional category for experiment details (media, etc.)|
 
-If the growth data contain replicated samples, user may designate them as group in the Metadata section. For each data column identifier, add a line with “DataSeries” in the Category column, “SeriesID” in the Property column and a textual identifier in the Value column. Replicated samples must have the identical series identifiers. In addition, the Growth Matrix uploader can try to identify replicated samples by finding identical “Condition” entries, if user selects such option in the uploader (see below).
+If the growth data contain replicated samples, user may mark them as a data series in the Metadata section. For each sample, add a metadata line with data column identifier in the first column, a word “DataSeries” in the Category column, a word “SeriesID” in the Property column and a textual identifier in the Value column. All replicated samples within data series have the same series identifier. You can also let the Growth Matrix uploader to identify series of replicated samples by grouping together samples with identical set of conditions  if user selects such option in the uploader (see below).
 
 Any other Metadata entries for data columns are optional.
 
-You can put lines in the Metadata section in any order. Below is an example of a properly formatted Metadata section of growth file in TSV format:
+You can put lines in the Metadata section in any order. Below is an example of a properly formatted Metadata section of a growth file in TSV format:
 
 |METADATA |Category |Property |Unit |Value |
 |---|---|---|---|---|
@@ -47,14 +64,16 @@ You can put lines in the Metadata section in any order. Below is an example of a
 |C2 |DataSeries |SeriesID | |S2 |
 |C2 |Condition |Lactose |mM |10 |
 
-## Upload a Growth Matrix from a TSV formatted file
+### Example of a complete Growth data file:
+
+<https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/example-data/N2E2%2C%20Carbon%20with%20and%20without%20nitrate%20tubes%20OD%202014%20upload.txt>
+
+## Upload a Growth Matrix from a tab-separated values (TSV) formatted file
 
 To add a GrowthMatrix to your Narrative, find the Data Panel along the left side of the screen and click the Add Data (or red “+”) button. This will open the Data Browser slideout. Select the Import tab at the top of the slideout, select the Growth data in the Data Type dropdown list, and click Next. Select the TSV file for upload and click Import:
-
 * Select the Growth Data TSV file from a directory on your computer
 * Select the appropriate option if your growth data has series of replicates. If replicated samples are properly marked in the Metadata section of the TSV file (see above), select the first option (“My data have replicates, marked in metadata section”). If your data have replicated samples, but no series are described in the Metadata section, select the second option (“My data have unmarked replicates, try to find them”). If your data have no replicated samples, select the third option (“My data have no replicates”).
 * Provide a name for the Growth Matrix data object
 * Click the Import button
-
 After the import process has completed, the GrowthMatrix data object will appear in your Data Panel
 
