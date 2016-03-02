@@ -66,7 +66,8 @@ You can put lines in the Metadata section in any order. Below is an example of a
 
 ### Example of a complete Growth data file:
 
-<https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/example-data/N2E2%2C%20Carbon%20with%20and%20without%20nitrate%20tubes%20OD%202014%20upload.txt>
+[[https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/img/growth-data-file.png]]
+
 
 ## Upload a Growth Matrix from a tab-separated values (TSV) formatted file
 
