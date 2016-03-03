@@ -6,4 +6,5 @@ See data type pages for detailed description of each type:
 * [[SamplePropertyMatrix|SamplePropertyMatrix-data-type]] stores geochemical data
 
 Step-by-step instruction on formatting growth data file:
+
 [[How to prepare growth data for upload|How-to-prepare-growth-data-file-for-upload]]
