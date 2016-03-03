@@ -61,11 +61,11 @@ You can put lines in the Metadata section in any order. Below is an example of a
 |R1 |Sample |Name | |Sample 0 |
 |R2 |Sample |Name | |Sample 1 |
 |R3 |Sample |Name | |Sample 2 |
-|C1 |DataSeries |SeriesID | |Molybdenum |
-|C1 |Property |Name | |Mo1 |
+|C1 |DataSeries |SeriesID | |S1 |
+|C1 |Property |Name | |Molybdenum1 |
 |C1 |Property |Measurement |uM |Concentration |
-|C2 |DataSeries |SeriesID | |Molybdenum |
-|C2 |Property |Name | |Mo2 |
+|C2 |DataSeries |SeriesID | |S1 |
+|C2 |Property |Name | |Molybdenum2 |
 |C3 |Property |Measurement |uM |Concentration |
 
 ## Examples of complete Sample Properties data files:
