@@ -70,7 +70,17 @@ You can put lines in the Metadata section in any order. Below is an example of a
 
 ## Examples of complete Sample Properties data files:
 
-https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/test/samples-data/samples-data3.txt
+* Sample properties data example with five samples and one measured property:
+
+https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/example-data/sample-properties-example.txt
+
+* Sample properties data example with five samples, three measured property and additional metadata entries:
+
+https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/example-data/sample-properties-example-3props.txt
+
+* Sample properties data example with five samples and three properties measured three times each (nine measurements in total):
+
+https://github.com/kbaseIncubator/enigma_metal_campaign/blob/master/example-data/sample-properties-example-3rep.txt
 
 ## Upload a SamplePropertyMatrix from a tab-separated values (TSV) formatted file
 
