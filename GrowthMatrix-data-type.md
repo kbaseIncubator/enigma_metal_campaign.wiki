@@ -61,8 +61,8 @@ You can put lines in the Metadata section in any order. Below is an example of a
 |R3 |TimeSeries |Time |hours |2 |
 |C1 |DataSeries |SeriesID | |S1 |
 |C1 |Condition |Glucose |mM |10 |
-|C2 |DataSeries |SeriesID | |S2 |
-|C2 |Condition |Lactose |mM |10 |
+|C2 |DataSeries |SeriesID | |S1 |
+|C2 |Condition |Glucose |mM |10 |
 
 ### Examples of complete Growth data files:
 
