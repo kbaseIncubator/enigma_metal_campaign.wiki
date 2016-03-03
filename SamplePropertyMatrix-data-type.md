@@ -44,7 +44,7 @@ Metadata lines of an individual property contain the identifier of the respectiv
 |METADATA |Category |Property |Unit |Value |
 |---|---|---|---|---|
 |**C1**|**Property**|**Name**||_Put name here_|
-|**C1**|**Property**|**Measurement**|_(M/mM/uM...)_|_Concentration etc._|
+|**C1**|**Property**|**Measurement**|_(M/mM/uM...)_|_Concentration, weight, etc._|
 |**C1**|**DataSeries**|**SeriesID**||_Put name here_|
 |**C1**|**Experiment**|_Optional category for experiment details (media, etc.)_|||
 
